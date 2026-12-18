@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+
+<body>
+    <p>To-Do List</p>
+    <input class="js-input" placeholder="What are you planning?">
+
+    <button onclick="addButton()">Add</button>
+
+    <ul class="js-list"></ul>
+
+    <script>
+        const todolistArray = JSON.parse(localStorage.getItem('todoList')) || [];
+
+        function addButton() {
+            const inputElement = document.querySelector('.js-input');
+
+            todolistArray.push(inputElement.value);
+
+            localStorage.setItem('todoList', JSON.stringify(todolistArray));
+
+            displayList();
+
+            inputElement.value = '';
+
+        }
+
+        function deleteButton(index) {
+            todolistArray.splice(index, 1);
+
+            localStorage.setItem('todoList', JSON.stringify(todolistArray));
+
+            displayList();
+        }
+
+        function displayList() {
+            const listElement = document.querySelector('.js-list');
+
+            listElement.innerHTML = '';
+
+            for (let i = 0; i < todolistArray.length; i++) {
+                listElement.innerHTML += `
+                <li>${todolistArray[i]}</li>
+                <button onclick="deleteButton(${i})">x</button>
+                `
+            }
+        }
+        displayList();
+    </script>
+</body>
+
+</html>
