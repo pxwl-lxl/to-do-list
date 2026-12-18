@@ -5,16 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <p>To-Do List</p>
-    <input class="js-input" placeholder="What are you planning?">
+    <form>
+        <div class="to-do-list container">
+            <p>To-Do List</p>
+            <input class="js-input" placeholder="What are you planning?">
 
-    <button onclick="addButton()">Add</button>
-
+            <button class="button" onclick="addButton()">Add</button>
+            <hr>
+    </form>
     <ul class="js-list"></ul>
-
+    </div>
     <script>
         const todolistArray = JSON.parse(localStorage.getItem('todoList')) || [];
 
@@ -46,8 +50,8 @@
 
             for (let i = 0; i < todolistArray.length; i++) {
                 listElement.innerHTML += `
-                <li>${todolistArray[i]}</li>
-                <button onclick="deleteButton(${i})">x</button>
+                <li>${todolistArray[i]}
+                <button class="button-2" onclick="deleteButton(${i})">x</button></li>
                 `
             }
         }
