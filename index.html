@@ -25,8 +25,12 @@
 
         function addButton() {
             const inputElement = document.querySelector('.js-input');
+            const dateElement = document.querySelector('.js-date');
 
-            todolistArray.push(inputElement.value);
+            todolistArray.push({
+                name: inputElement.value,
+                date: dateElement.value
+            });
 
             localStorage.setItem('todoList', JSON.stringify(todolistArray));
 
@@ -51,7 +55,7 @@
 
             for (let i = 0; i < todolistArray.length; i++) {
                 listElement.innerHTML += `
-                <li>${todolistArray[i]}
+                <li>${todolistArray[i].name} : ${todolistArray[i].date}
                 <button class="button-2" onclick="deleteButton(${i})">x</button></li>
                 `
             }
